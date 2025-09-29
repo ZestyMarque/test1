@@ -2,7 +2,6 @@ import pytest
 import sys
 import os
 
-# Добавляем путь для импорта модулей проекта
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from fighters.core import Boxer, Karate, Judoka, Fight
@@ -10,80 +9,78 @@ from fighters.core import Boxer, Karate, Judoka, Fight
 
 class TestFighters:
     """Тесты для базового класса Fighter и наследующих его"""
-    
     def test_boxer_initialization(self):
         """Тест инициализации боксера"""
-        # Arrange, act
+        #Arrange, act
         boxer = Boxer("Боксер1")
         
-        # Assert
+        #Assert
         assert boxer.get_name() == "Боксер1"
         assert boxer.get_health() == 80
         assert boxer.get_damage() == 30
     
     def test_karate_attack_reduces_opponent_health(self):
         """Тест на уменьшение здоровья при атаке"""
-        # Arrange
+        #Arrange
         karate = Karate("Каратист1")
         boxer = Boxer("Боксер1")
         initial_health = boxer.get_health()
         
-        # Act
+        #Act
         karate.attack(boxer)
-        
-        # Assert
+    
+        #Assert
         assert boxer.get_health() == initial_health - karate.get_damage()
     
     def test_total_damage_calculation_after_multiple_attacks(self):
-        """Тест подсчета общего урона после нескольких атак"""
-        # Arrange
+        """Тест подсчета урона после нескольких атак"""
+        #Arrange
         judoka = Judoka("Дзюдоист1")
         karate = Karate("Каратист1")
         
-        # Act
+        #Act
         judoka.attack(karate)
         judoka.attack(karate)
         
-        # Assert
+        #Assert
         assert judoka.get_total_damage() == 32
     
     def test_fighters_equality_with_same_stats(self):
         """Тест сравнения бойцов с одинаковыми характеристиками"""
-        # Arrange
+        #Arrange
         boxer1 = Boxer("Боксер1")
         boxer2 = Boxer("Боксер2")
         karate = Karate("Каратист")
         
-        # Assert
+        #Assert
         assert boxer1 == boxer2
         assert not (boxer1 == karate) 
     
     def test_attack_on_defeated_opponent(self):
         """Тест атаки на побежденного противника"""
-        # Arrange
+        #Arrange
         boxer = Boxer("Боксер1")
         karate = Karate("Каратист1")
         
-        # Act
+        #Act
         for i in range (0, 4):
             boxer.attack(karate)
         
-        # Assert
+        #Assert
         assert karate.get_health() <= 0
 
 
 class TestFight:
     """Тесты для класса Fight"""
-    
     def test_fight_initialization(self):
         """Тест корректной инициализации боя"""
-        # Arrange
+        #Arrange
         boxer = Boxer("Боксер1")
         karate = Karate("Каратист1")
         
-        # Act
+        #Act
         fight = Fight(boxer, karate)
         
-        # Assert
+        #Assert
         assert fight.first_character == boxer
         assert fight.second_character == karate
