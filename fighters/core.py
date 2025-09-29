@@ -134,15 +134,17 @@ def choose_character():
         return choose_character() 
  
  
-print("Выберите первого персонажа:") 
-first_character = choose_character() 
-print("Выберите второго персонажа:") 
-second_character = choose_character() 
- 
-print(first_character) 
-print(second_character) 
-if first_character == second_character: 
-    print('Бойцы одинаковы')
+if __name__ == "__main__":
+    
+    print("Выберите первого персонажа:")
+    first_character = choose_character()
+    print("Выберите второго персонажа:")
+    second_character = choose_character()
 
-fightingg = Fight(first_character, second_character)
-fightingg.fighting()
+    print(first_character)
+    print(second_character)
+    if first_character == second_character:
+        print('Бойцы одинаковы')
+
+    fightingg = Fight(first_character, second_character)
+    fightingg.fighting()
